@@ -4,7 +4,7 @@
 # =====================================================================
 # CPython 3.14.10 COMPILED HERE, offline (--network=none), from python.org's tarball (sha256 re-checked) and
 # the vendored build debs, by the same command the vendor stage ran; linked against Ubuntu's libraries.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cpython
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cpython
 ARG SOURCE_DATE_EPOCH=1791294273
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/erpnext-src/python/debs/ /tmp/cpython-debs/
@@ -34,7 +34,7 @@ RUN set --; for f in /tmp/cpython-debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"
 
 # Runtime: ubuntu:24.04, digest-pinned, + the interpreter compiled above; the vendored filesystem (which no longer
 # carries an interpreter) is laid over it, then site-packages, then the app.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
 ARG SOURCE_DATE_EPOCH=1791294273
 ENV LANG=C.UTF-8 PYTHONUNBUFFERED=1
 COPY --from=cpython /usr/local/ /usr/local/
@@ -61,9 +61,9 @@ ENTRYPOINT ["/usr/local/bin/entrypoint-aio.sh"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="ERPNext"
-LABEL org.opencontainers.image.version="v16.53.0-CE-ubuntu24.04-r6"
+LABEL org.opencontainers.image.version="v16.53.0-CE-ubuntu24.04-r7"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
-LABEL org.opencontainers.image.source="https://github.com/frappe/erpnext"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/erpnext"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="erpnext"
 LABEL readystack.edition="CE"
@@ -71,4 +71,8 @@ LABEL readystack.build_method="source-rebuild-python"
 LABEL readystack.license_disclosure="GPL-3.0-only (frappe/erpnext) on MIT (frappe/frappe). Complete Corresponding Source is this image's build kit; rebuild offline with the accompanying --network=none kit. Lean CE image (chromium/wkhtmltopdf/restic removed)."
 LABEL org.opencontainers.image.description="ERPNext provides a complete open-source ERP suite for managing business operations. It integrates core financial, inventory, and HR functions into a single platform."
 LABEL org.opencontainers.image.revision="9cd11b19575bfc34f092a24f6c8b368c4dd69481"
+LABEL readystack.upstream.source="https://github.com/frappe/erpnext"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/erpnext"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/erpnext#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 # <<< readystack OCI labels

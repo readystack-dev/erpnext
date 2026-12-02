@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:0fd4fdd89e041ec75003bd6e88429c2e9fca22d1ae14342faa7285472fc12824
-config_digest=sha256:b8d4ca219bf2285eeb43d96d8c21e764eb3bbe3fa8d93d060445508615758131
-tag=readystack/erpnext:v16.53.0-CE-ubuntu24.04-r6
+image_manifest_digest=sha256:2de58d644833e1016fd27015d6094fe2cca553a38e4716ba6ee7f1fffeee18be
+config_digest=sha256:4c092d04383095535b0a1b195b3a40ce1836de63204835f0e3308339e2c93d4d
+tag=readystack/erpnext:v16.53.0-CE-ubuntu24.04-r7
 probe_port=8080
 probe_path=/api/method/ping
 probe_timeout=900
