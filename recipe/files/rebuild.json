@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796191724,
-    "tree_hash": "sha256:58328afb0e6c03f8c9c0af05d604eb839a166ea5c51a1468f0fcdb330f7c8574"
+    "source_date_epoch": 1796517864,
+    "tree_hash": "sha256:017c927b760b88c10e83d12bdc19875f7026db649862f6cd2baca0843063058a"
   },
   "probe": {
     "skip": "this image needs db, redis-cache, redis-queue (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:4c092d04383095535b0a1b195b3a40ce1836de63204835f0e3308339e2c93d4d",
-    "image_manifest_digest": "sha256:2de58d644833e1016fd27015d6094fe2cca553a38e4716ba6ee7f1fffeee18be",
-    "name": "docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r7"
+    "config_digest": "sha256:eaba0981ea7f4ddbd9f3a7f40debdcc5b78dae02badc89b417a702f04136a606",
+    "image_manifest_digest": "sha256:7342a1b5c1723de3d13cefccb00da3d942606c7cdc18e412038ea972efcc3646",
+    "name": "docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r8"
   }
 }

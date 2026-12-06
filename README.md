@@ -6,13 +6,13 @@
 
 # ERPNext: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/erpnext:v16.53.0-CE-ubuntu24.04-r7`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/erpnext:v16.53.0-CE-ubuntu24.04-r8`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v16.53.0-CE-ubuntu24.04-r7](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r7)
-- Image: [`docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/erpnext/tags), manifest digest `sha256:2de58d644833e1016fd27015d6094fe2cca553a38e4716ba6ee7f1fffeee18be`
+- Release: [v16.53.0-CE-ubuntu24.04-r8](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r8)
+- Image: [`docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r8`](https://hub.docker.com/r/readystack/erpnext/tags), manifest digest `sha256:7342a1b5c1723de3d13cefccb00da3d942606c7cdc18e412038ea972efcc3646`
 - Product page: https://readystack.dev/products/erpnext
 - Source and build recipe: https://readystack.dev/products/erpnext/recipe
-- Build trail: https://readystack.dev/products/erpnext/trail/v16.53.0-CE-ubuntu24.04-r7
+- Build trail: https://readystack.dev/products/erpnext/trail/v16.53.0-CE-ubuntu24.04-r8
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=erpnext
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/frappe/erpnext.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-06 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 163 packages with copyleft licences (GPL, LGPL, MPL), 155 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`frappe`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-06; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/erpnext.
@@ -45,7 +45,7 @@ ERPNext is distributed under its upstream licence (GPL-3.0-only); the kit contai
 
 ## Download
 
-From the [v16.53.0-CE-ubuntu24.04-r7 release](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r7): `ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r7.tar.gz` (755.0 MB), SHA-256 `c8092cc99ca0d32430b33598f732549403c8f338383e823b127813348d8e590b`.
+From the [v16.53.0-CE-ubuntu24.04-r8 release](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r8): `ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r8.tar.gz` (754.9 MB), SHA-256 `e411d20b47ff3538c69a5122bd518ddc7c8f1cf295a2c8d5715681c36d237396`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r7.rebuild.json.sigstore ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r7.rebuild.json
+  --bundle ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r8.rebuild.json.sigstore ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r8.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r7.tar.gz
-cd v16.53.0-CE-ubuntu24.04-r7
+tar -xpzf ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r8.tar.gz
+cd v16.53.0-CE-ubuntu24.04-r8
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r7.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r8.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
