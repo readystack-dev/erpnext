@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "erpnext",
-  "image": "readystack/erpnext:v16.53.0-CE-ubuntu24.04-r9",
+  "image": "readystack/erpnext:v16.53.0-CE-ubuntu24.04-r10",
   "build_method": "source-rebuild-python",
   "source": {
     "repo": "https://github.com/frappe/erpnext",
@@ -9,8 +9,8 @@
     "framework_repo": "https://github.com/frappe/frappe",
     "framework_branch": "v16.53.0",
     "_source_note": "GPL-3.0 ERPNext app (v16.53.0, the newest v16 GA release at the retarget, 2026-11-01) on the MIT Frappe framework v16.53.0. Built via frappe_docker's bench toolchain (bench init --frappe-branch v16.53.0 + bench get-app erpnext v16.53.0 + implicit bench build); the vendor stage checks both clones resolve to the pinned commits. Hand-kit forks frappe_docker's production Containerfile (product-kits/erpnext/build/Dockerfile.vendor -> vendored tarballs -> Dockerfile.offline.pinned hermetic reassembly). ERPNext uses the standard Frappe desk UI (server-rendered assets in sites/assets via nginx) \u2014 NOT a separate Vue SPA like frappecrm.",
-    "source_date_epoch": 1796757917,
-    "source_date_epoch_provenance": "the time release v16.53.0-CE-ubuntu24.04-r9 was cut (2026-12-08T19:25:17Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9cd11b19575b, dated 2026-10-28T20:44:02Z (source.commit_epoch).",
+    "source_date_epoch": 1797078764,
+    "source_date_epoch_provenance": "the time release v16.53.0-CE-ubuntu24.04-r10 was cut (2026-12-12T12:32:44Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9cd11b19575b, dated 2026-10-28T20:44:02Z (source.commit_epoch).",
     "commit": "9cd11b19575bfc34f092a24f6c8b368c4dd69481",
     "python_version": "3.14",
     "python_runtime": {
@@ -20,8 +20,8 @@
       "_note": "CPython 3.14.10 compiled from python.org's release tarball (sha256 from python.org's release API, scripts/cpython-pin.py) plus upstream's own fix commit 7d9da92 for CVE-2026-119170 (gh-160923, PR #160984, on CPython's 3.14 branch since 2026-11-06; a hashlib regression in 3.14.10 only, under an OpenSSL in FIPS mode; python.org has not yet released a 3.14.11), applied unmodified with `patch -p1` to the extracted source before configure (python_runtime.patches; the hand kit's vendor stage fetches the patch file, pinned by sha256, it ships in vendored/erpnext-src/python/ beside the tarball, and the offline build checks and applies it again, so a customer's rebuild carries it; drop the patch when the pin moves to a release that contains it), against Ubuntu 24.04's own libraries -- libssl3t64, libsqlite3-0, zlib1g, libexpat1, libffi8, liblzma5, libbz2-1.0, libuuid1, libzstd1, libncursesw6, libreadline8t64 -- which Ubuntu's security team maintains, the scan sees as debs, and apt upgrades fix (owner decision 2026-10-10, after python-build-standalone 20261009 was found to bundle SQLite 3.53.1 with two HIGH CVEs fixed upstream four months earlier). The vendor stage only fetches the tarball and the build toolchain's debs; the compile runs in the offline (--network=none) build, reproducibly (gen_dockerfile.cpython_build_cmd: SOURCE_DATE_EPOCH, no PGO/LTO, fixed --build triple and source path, stripped, checked-hash .pyc). Never built: _dbm, _gdbm, _tkinter (no Berkeley DB, GDBM or Tk); no test suite, idle, tkinter, turtledemo or static libpython in the image. mpdecimal is the copy in CPython's own source (noble has no libmpdec). Move the pin with scripts/cpython-pin.py --write for each CPython patch release."
     },
     "node_dist": {
-      "version": "24.23.0",
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.24.0",
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
       "_note": "The official nodejs.org build node-v24.23.0-linux-x64.tar.gz; its sha256 is the one https://nodejs.org/dist/v24.23.0/SHASUMS256.txt lists (checked against that file on 2026-12-03). It moved from 24.22.2 with a re-release revision; the reason is recorded in _pin_reasons."
     },
     "_framework_note": "Frappe is pinned to its release TAG (Dockerfile.vendor ARG FRAPPE_BRANCH and FRAPPE_COMMIT; v16.53.0 in this release, see the top-level _framework_note), not the floating version-16 branch, so the framework version inside the image is known and stated (audit 2026-09-25).",

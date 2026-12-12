@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Ferpnext-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/erpnext) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/erpnext)](https://hub.docker.com/r/readystack/erpnext) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/erpnext) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Ferpnext-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/erpnext) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/erpnext)](https://hub.docker.com/r/readystack/erpnext)
 
 # ERPNext: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/erpnext:v16.53.0-CE-ubuntu24.04-r9`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/erpnext:v16.53.0-CE-ubuntu24.04-r10`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v16.53.0-CE-ubuntu24.04-r9](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r9)
-- Image: [`docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r9`](https://hub.docker.com/r/readystack/erpnext/tags), manifest digest `sha256:0aec593651cf0d2c9046be10aad46b2f04ff738c86c924cb356f896b4a961e64`
+- Release: [v16.53.0-CE-ubuntu24.04-r10](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r10)
+- Image: [`docker.io/readystack/erpnext:v16.53.0-CE-ubuntu24.04-r10`](https://hub.docker.com/r/readystack/erpnext/tags), manifest digest `sha256:cd7ce10e1d8cd62961c35fec68c89eb97c8f9b61e15c26d3956f56eabb1ad74c`
 - Product page: https://readystack.dev/products/erpnext
-- Source and build recipe: https://readystack.dev/products/erpnext/recipe
-- Build trail: https://readystack.dev/products/erpnext/trail/v16.53.0-CE-ubuntu24.04-r9
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=erpnext
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A small manufacturer tracks orders in spreadsheets, stock in anot
 
 From the upstream project's own description: https://github.com/frappe/erpnext.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 163 packages with copyleft licences (GPL, LGPL, MPL), 155 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`frappe`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-08; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/erpnext.
-
 ERPNext is distributed under its upstream licence (GPL-3.0-only); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v16.53.0-CE-ubuntu24.04-r9 release](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r9): `ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r9.tar.gz` (759.2 MB), SHA-256 `6428512d7392055e3ff36909d05cf5d30817c709b09b13743b40e8c6288ee3be`.
+From the [v16.53.0-CE-ubuntu24.04-r10 release](https://github.com/readystack-dev/erpnext/releases/tag/v16.53.0-CE-ubuntu24.04-r10): `ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r10.tar.gz` (760.0 MB), SHA-256 `849afab07c9729264c82e8e0eb8ba70cd8ee8c8deda69725b995a1e2e46c54d1`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r9.rebuild.json.sigstore ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r9.rebuild.json
+  --bundle ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r10.rebuild.json.sigstore ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r10.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r9.tar.gz
-cd v16.53.0-CE-ubuntu24.04-r9
+tar -xpzf ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r10.tar.gz
+cd v16.53.0-CE-ubuntu24.04-r10
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r9.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-erpnext-v16.53.0-CE-ubuntu24.04-r10.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
